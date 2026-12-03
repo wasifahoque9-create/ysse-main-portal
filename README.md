@@ -1,81 +1,58 @@
-# YSSE Main Portal
+# YSSE Main Portal – Week 9 Assignment
 
-A responsive and modern web portal developed as part of the **Week 8 Assignment – Tailwind CSS: Styling & Responsive Design for the YSSE Main Portal**.
+A responsive YSSE Main Portal built with React, Vite, Tailwind CSS, React Router, and JSON Server. This project dynamically fetches Notices and Events from a mock REST API.
 
-The project builds upon the Week 7 React application and focuses on improving the user interface, responsive layouts, reusable components, and overall user experience using Tailwind CSS.
+## Features
 
-## Project Overview
+### 1. Dynamic Notices
+- Fetches notices from JSON Server API.
+- Displays notice title, description, category, publication date, and status.
+- Shows the latest notices on the homepage.
+- Displays all notices on the Notices page.
+- Search notices by title and description.
+- Filter notices by category.
 
-The YSSE Main Portal is designed to present information about YSSE, its programs, notices, and community activities through a clean, accessible, and responsive interface.
+### 2. Dynamic Events
+- Fetches events from JSON Server API.
+- Displays event title, description, date, time, location, and category.
+- Shows upcoming events on the homepage.
+- Displays all events on the Events page.
+- Filters events by category.
+- Separates upcoming and past events.
+- Provides an empty state when no events are available.
 
-The design follows a green-inspired visual identity with modern layouts, interactive elements, and responsive components.
+### 3. API and State Management
+- Uses React `useState` and `useEffect`.
+- Fetches data asynchronously using the Fetch API.
+- Includes loading, error, and empty states.
+- Provides retry functionality when API requests fail.
+
+### 4. User Interface
+- Responsive design for desktop, tablet, and mobile.
+- Reusable NoticeCard and EventCard components.
+- React Router navigation.
+- Tailwind CSS styling.
 
 ## Technologies Used
 
-- React.js
+- React
 - Vite
+- JavaScript
 - Tailwind CSS
 - React Router DOM
-- Lucide React Icons
-- JavaScript
-- CSS
+- Lucide React
+- JSON Server
+- Fetch API
 
-## Key Features
-
-### 1. Home Page
-- Hero section with introductory content
-- About YSSE preview
-- Featured programs
-- Latest notices
-- Upcoming events section
-- Call-to-action section
-
-### 2. About Page
-- Introduction to YSSE
-- Mission and vision
-- What We Do
-- Impact and achievements section
-- Get Involved section
-
-### 3. Notices Page
-- Notice cards with titles and descriptions
-- Publication dates and categories
-- Search and category filtering
-- Read More links
-- Empty-state handling
-
-### 4. Programs Page
-- Program listing with visual cards
-- Program descriptions and categories
-- Duration information
-- Search and filtering options
-- Program details navigation
-
-### 5. Program Details Page
-- Dynamic program details
-- Back to Programs navigation
-- Invalid program ID handling
-
-### 6. Contact Page
-- Contact form with Full Name, Email, Subject, and Message fields
-- Form validation
-- Success and error feedback
-
-### 7. Responsive Design
-- Responsive navigation bar
-- Mobile-friendly layouts
-- Responsive grids and sections
-- Hover and transition effects
-- Consistent footer across pages
-
-## Installation and Setup
-
-Follow these steps to run the project locally.
+## Project Setup
 
 ### Prerequisites
+
+Make sure you have installed:
+
 - Node.js
 - npm
-- Git
+- Visual Studio Code (recommended)
 
 ### 1. Clone the Repository
 
@@ -95,55 +72,122 @@ cd ysse-main-portal
 npm install
 ```
 
-### 4. Start the Development Server
+### 4. Start the Mock API Server
+
+Open a terminal and run:
+
+```bash
+npx json-server db.json --port 3000
+```
+
+The API will be available at:
+
+- Notices: http://localhost:3000/notices
+- Events: http://localhost:3000/events
+
+Keep this terminal running.
+
+### 5. Start the React Development Server
+
+Open another terminal and run:
 
 ```bash
 npm run dev
 ```
 
-Open the local URL displayed in your terminal to view the application.
+Open the local URL shown in the terminal. With the current Vite base configuration, it should be:
 
-### 5. Build for Production
+http://localhost:5173/ysse-main-portal/
 
-```bash
-npm run build
-```
+## API Endpoints
+
+| Endpoint | Description |
+|---|---|
+| `/notices` | Fetch all notices |
+| `/events` | Fetch all events |
 
 ## Project Structure
 
 ```text
 ysse-main-portal/
+│
 ├── public/
-│   └── images/
 ├── src/
 │   ├── components/
-│   ├── data/
+│   │   ├── ErrorState.jsx
+│   │   ├── EventCard.jsx
+│   │   ├── LoadingState.jsx
+│   │   └── NoticeCard.jsx
+│   │
+│   ├── hooks/
+│   │   ├── useEvents.js
+│   │   └── useNotices.js
+│   │
 │   ├── layouts/
+│   │   └── MainLayout.jsx
+│   │
 │   ├── pages/
+│   │   ├── Home.jsx
+│   │   ├── Notices.jsx
+│   │   └── Events.jsx
+│   │
+│   ├── services/
+│   │   └── api.js
+│   │
 │   ├── App.jsx
 │   ├── App.css
 │   ├── ImpactJournal.css
 │   └── index.css
+│
+├── db.json
 ├── index.html
 ├── package.json
-├── package-lock.json
-└── vite.config.js
+├── vite.config.js
+└── README.md
 ```
 
-## Design Approach
+*Note: Other existing project files and components are also included.*
 
-The portal uses a forest-green, jade, and mint-inspired color palette to maintain a consistent visual identity.
+## Testing Different UI States
 
-The interface focuses on:
-- Clean typography and visual hierarchy
-- Modern card-based layouts
-- Consistent spacing and alignment
-- Responsive design for different screen sizes
-- Interactive hover and transition effects
+The following states were tested:
 
-Tailwind CSS is used as the primary styling approach, while existing CSS is retained where needed for project-specific styling and animations.
+1. Loading State – Displayed while API data is loading.
+2. Error State – Displayed when the API server is unavailable.
+3. Empty State – Displayed when the API returns empty arrays.
+4. Search State – Displays matching notices based on search input.
+5. No Results State – Displayed when no matching notice is found.
+6. Category Filter – Filters notices by category.
+7. Upcoming Events Filter – Displays upcoming events.
+8. Past Events Filter – Displays past events.
+9. Event Category Filter – Filters events by category.
 
-## Important Notes
+## Screenshots
 
-- This is a frontend project.
-- The contact
+Project screenshots are stored in the `screenshots/` folder.
+
+Screenshots include:
+- Homepage Notices and Events sections
+- All Notices and Events
+- Loading State
+- Error State
+- Empty State
+- Search Results
+- Category Filters
+- Upcoming and Past Events
+
+## GitHub Repository
+
+https://github.com/wasifahoque9-create/ysse-main-portal
+
+## Notes
+
+- The project uses JSON Server as a mock REST API.
+- Both the React development server and JSON Server must be running to fetch dynamic data.
+- The `node_modules` folder is not included in the submission.
+- The `db.json` file contains sample API data for testing.
+
+---
+
+**Assignment:** Week 9 – API Integration with React  
+**Project:** YSSE Main Portal
