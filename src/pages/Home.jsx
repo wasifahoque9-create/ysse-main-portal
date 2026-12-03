@@ -11,41 +11,54 @@ import {
 } from "lucide-react";
 
 import programs from "../data/programs";
-import notices from "../data/notices";
+
+import useNotices from "../hooks/useNotices";
+import useEvents from "../hooks/useEvents";
+
+import LoadingState from "../components/LoadingState";
+import ErrorState from "../components/ErrorState";
 import ProgramCard from "../components/ProgramCard";
 import NoticeCard from "../components/NoticeCard";
+import EventCard from "../components/EventCard";
 import Button from "../components/Button";
 
 function Home() {
   const featuredPrograms = programs.slice(0, 3);
-  const latestNotices = notices.slice(0, 3);
 
-  const upcomingEvents = [
-    {
-      id: 1,
-      number: "01",
-      category: "WORKSHOP",
-      title: "Social Entrepreneurship Workshop",
-      description:
-        "Explore how creative ideas and innovative thinking can address social challenges.",
-    },
-    {
-      id: 2,
-      number: "02",
-      category: "NETWORKING",
-      title: "Youth Connect Session",
-      description:
-        "Meet other young people, exchange experiences, and discover new opportunities.",
-    },
-    {
-      id: 3,
-      number: "03",
-      category: "LEARNING",
-      title: "Leadership Development Session",
-      description:
-        "Discover practical approaches to personal growth and effective leadership.",
-    },
-  ];
+  // Dynamic Notices API
+  const {
+    notices,
+    loading: noticesLoading,
+    error: noticesError,
+    retry: retryNotices,
+  } = useNotices();
+
+  const latestNotices = [...notices]
+    .sort((a, b) => new Date(b.date) - new Date(a.date))
+    .slice(0, 3);
+
+  // Dynamic Events API
+  const {
+    events,
+    loading: eventsLoading,
+    error: eventsError,
+    retry: retryEvents,
+  } = useEvents();
+
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+
+  const upcomingEvents = [...events]
+    .filter((event) => {
+      const eventDate = new Date(`${event.date}T00:00:00`);
+
+      return (
+        !Number.isNaN(eventDate.getTime()) &&
+        eventDate >= today
+      );
+    })
+    .sort((a, b) => new Date(a.date) - new Date(b.date))
+    .slice(0, 3);
 
   return (
     <div className="page-enter">
@@ -99,9 +112,9 @@ function Home() {
 
             <div className="mosaic-main">
               <div className="mosaic-feature">
-
                 <div className="mosaic-feature-copy">
                   <span>THINK BIGGER</span>
+
                   <h2>
                     Ideas
                     <br />
@@ -125,6 +138,7 @@ function Home() {
 
                 <div className="mosaic-light">
                   <Lightbulb size={38} strokeWidth={1.3} />
+
                   <span>
                     FRESH
                     <br />
@@ -139,6 +153,7 @@ function Home() {
                 <span className="mosaic-bottom-label">
                   OUR APPROACH
                 </span>
+
                 <strong>
                   Curiosity. Collaboration. Change.
                 </strong>
@@ -155,8 +170,8 @@ function Home() {
       {/* ABOUT INTRODUCTION */}
       <section className="section home-intro">
         <div className="intro-label">
-  <span>WHO WE ARE</span>
-</div>
+          <span>WHO WE ARE</span>
+        </div>
 
         <div className="intro-content">
           <h2>
@@ -183,7 +198,9 @@ function Home() {
             <span className="value-icon">
               <Lightbulb />
             </span>
+
             <h3>Think Creatively</h3>
+
             <p>
               Explore fresh perspectives and meaningful ideas.
             </p>
@@ -193,7 +210,9 @@ function Home() {
             <span className="value-icon">
               <Users />
             </span>
+
             <h3>Grow Together</h3>
+
             <p>
               Learn through collaboration and shared experiences.
             </p>
@@ -203,7 +222,9 @@ function Home() {
             <span className="value-icon">
               <Globe2 />
             </span>
+
             <h3>Create Impact</h3>
+
             <p>
               Use your potential to contribute to social progress.
             </p>
@@ -216,6 +237,7 @@ function Home() {
         <div className="section-heading">
           <div>
             <span className="eyebrow">LEARN & DEVELOP</span>
+
             <h2>
               Explore opportunities
               <br />
@@ -245,10 +267,11 @@ function Home() {
       </section>
 
       {/* NOTICES SECTION */}
-      <section className="section notices-preview">
+      <section className="section notices-preview soft-mint-section">
         <div className="section-heading">
           <div>
             <span className="eyebrow">WHAT'S HAPPENING</span>
+
             <h2>
               Updates & <span>notices.</span>
             </h2>
@@ -259,24 +282,31 @@ function Home() {
           </Link>
         </div>
 
-        <div className="notice-grid">
-          {latestNotices.length > 0 ? (
-            latestNotices.map((notice) => (
+        {noticesLoading ? (
+          <LoadingState message="Loading latest notices..." />
+        ) : noticesError ? (
+          <ErrorState
+            message={noticesError}
+            onRetry={retryNotices}
+          />
+        ) : latestNotices.length > 0 ? (
+          <div className="notice-grid">
+            {latestNotices.map((notice) => (
               <NoticeCard
                 key={notice.id}
                 notice={notice}
               />
-            ))
-          ) : (
-            <p className="col-span-full py-10 text-center text-gray-500">
-              No notices are available right now.
-            </p>
-          )}
-        </div>
+            ))}
+          </div>
+        ) : (
+          <div className="empty-state">
+            <p>No notices are available right now.</p>
+          </div>
+        )}
       </section>
 
-      {/* UPCOMING EVENTS SECTION */}
-      <section className="bg-[#f2f7f2] px-5 py-20 sm:px-8 lg:px-16">
+      {/* DYNAMIC UPCOMING EVENTS SECTION */}
+      <section className="section events-preview soft-sage-section">
         <div className="mx-auto max-w-7xl">
 
           <div className="mb-10 flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
@@ -299,52 +329,49 @@ function Home() {
             </div>
 
             <Link
-              to="/contact"
+              to="/events"
               className="inline-flex items-center gap-2 font-semibold text-emerald-800 transition-all duration-300 hover:gap-3"
             >
-              Get in touch <ArrowUpRight size={18} />
+              All events <ArrowUpRight size={18} />
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
-            {upcomingEvents.map((event) => (
-              <article
-                key={event.id}
-                className="group rounded-2xl border border-emerald-100 bg-white p-7 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
-              >
-                <div className="mb-8 flex items-center justify-between">
-                  <span className="text-3xl font-light text-emerald-700/40">
-                    {event.number}
-                  </span>
+          {eventsLoading ? (
+            <LoadingState message="Loading upcoming events..." />
+          ) : eventsError ? (
+            <ErrorState
+              message={eventsError}
+              onRetry={retryEvents}
+            />
+          ) : upcomingEvents.length > 0 ? (
+            <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
+              {upcomingEvents.map((event) => (
+                <EventCard
+                  key={event.id}
+                  event={event}
+                />
+              ))}
+            </div>
+          ) : (
+            <div className="rounded-2xl border border-dashed border-emerald-200 bg-white px-5 py-12 text-center">
+              <CalendarDays
+                className="mx-auto mb-3 text-emerald-700"
+                size={30}
+              />
 
-                  <span className="rounded-full bg-emerald-50 px-3 py-1 text-[10px] font-bold tracking-wider text-emerald-800">
-                    {event.category}
-                  </span>
-                </div>
+              <h3 className="font-bold text-[#073f35]">
+                No upcoming events
+              </h3>
 
-                <div className="mb-3 flex items-center gap-2 text-emerald-700">
-                  <CalendarDays size={15} />
-                  <span className="text-xs font-semibold">
-                    Sample event
-                  </span>
-                </div>
-
-                <h3 className="text-xl font-bold leading-snug text-[#073f35]">
-                  {event.title}
-                </h3>
-
-                <p className="mt-3 text-sm leading-7 text-gray-600">
-                  {event.description}
-                </p>
-
-                <div className="mt-6 h-1 w-10 rounded-full bg-emerald-600 transition-all duration-300 group-hover:w-20" />
-              </article>
-            ))}
-          </div>
+              <p className="mt-2 text-sm text-gray-600">
+                Please check back later for new events.
+              </p>
+            </div>
+          )}
 
           <p className="mt-5 text-xs text-gray-500">
-            Note: These are illustrative sample events, not official
-            YSSE announcements.
+            Note: Events displayed here are sample data for this assignment,
+            not official YSSE announcements.
           </p>
         </div>
       </section>

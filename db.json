@@ -1,0 +1,145 @@
+
+{
+  "notices": [
+    {
+      "id": "1",
+      "title": "Entrepreneurship Skills Development Workshop",
+      "description": "A sample notice about a practical workshop designed to introduce participants to entrepreneurship fundamentals, business planning, and idea development.",
+      "category": "Workshop",
+      "date": "2026-12-01",
+      "status": "Published",
+      "isSample": true
+    },
+    {
+      "id": "2",
+      "title": "Youth Innovation Challenge – Registration",
+      "description": "A sample announcement inviting young people to explore innovative solutions to community challenges through a practice innovation challenge.",
+      "category": "Announcement",
+      "date": "2026-11-28",
+      "status": "Published",
+      "isSample": true
+    },
+    {
+      "id": "3",
+      "title": "Digital Marketing Learning Session",
+      "description": "A sample notice introducing an upcoming learning opportunity covering social media strategy, digital branding, and online audience engagement.",
+      "category": "Learning",
+      "date": "2026-11-25",
+      "status": "Published",
+      "isSample": true
+    },
+    {
+      "id": "4",
+      "title": "Volunteer Recruitment – Community Project",
+      "description": "A sample volunteer recruitment notice for a fictional community development project. Interested participants can learn about teamwork and community engagement.",
+      "category": "Opportunity",
+      "date": "2026-11-22",
+      "status": "Published",
+      "isSample": true
+    },
+    {
+      "id": "5",
+      "title": "Business Idea Development Bootcamp",
+      "description": "A sample notice introducing a bootcamp covering idea validation, problem identification, and basic business model development.",
+      "category": "Training",
+      "date": "2026-11-19",
+      "status": "Published",
+      "isSample": true
+    },
+    {
+      "id": "6",
+      "title": "Communication and Leadership Webinar",
+      "description": "A sample learning announcement about communication skills, leadership practices, and collaboration for young professionals.",
+      "category": "Learning",
+      "date": "2026-11-16",
+      "status": "Published",
+      "isSample": true
+    },
+    {
+      "id": "7",
+      "title": "Social Entrepreneurship Case Study",
+      "description": "A sample educational notice encouraging participants to explore fictional social enterprise case studies and discuss sustainable solutions.",
+      "category": "Education",
+      "date": "2026-11-12",
+      "status": "Published",
+      "isSample": true
+    },
+    {
+      "id": "8",
+      "title": "Project Presentation Practice",
+      "description": "A sample notice about a practice session focused on presentation skills, storytelling, and communicating project ideas effectively.",
+      "category": "Workshop",
+      "date": "2026-11-08",
+      "status": "Published",
+      "isSample": true
+    }
+  ],
+  "events": [
+    {
+      "id": "1",
+      "title": "Youth Entrepreneurship Learning Session",
+      "description": "A fictional sample learning session exploring entrepreneurship fundamentals, idea generation, and business opportunities.",
+      "category": "Learning",
+      "date": "2026-12-08",
+      "time": "08:00 PM",
+      "location": "Online",
+      "status": "Upcoming",
+      "isSample": true
+    },
+    {
+      "id": "2",
+      "title": "Creative Problem Solving Workshop",
+      "description": "A fictional sample workshop where participants practise creative thinking and develop solutions to everyday challenges.",
+      "category": "Workshop",
+      "date": "2026-12-12",
+      "time": "03:00 PM",
+      "location": "Online",
+      "status": "Upcoming",
+      "isSample": true
+    },
+    {
+      "id": "3",
+      "title": "Social Innovation Discussion",
+      "description": "A fictional sample discussion about social innovation, community needs, and sustainable development ideas.",
+      "category": "Discussion",
+      "date": "2026-12-18",
+      "time": "07:00 PM",
+      "location": "Online",
+      "status": "Upcoming",
+      "isSample": true
+    },
+    {
+      "id": "4",
+      "title": "Young Leaders Networking Session",
+      "description": "A fictional sample networking event focused on collaboration, peer learning, and professional connections.",
+      "category": "Networking",
+      "date": "2026-12-22",
+      "time": "06:00 PM",
+      "location": "Online",
+      "status": "Upcoming",
+      "isSample": true
+    },
+    {
+      "id": "5",
+      "title": "Introduction to Digital Entrepreneurship",
+      "description": "A fictional sample introductory session about digital business models and online entrepreneurship.",
+      "category": "Learning",
+      "date": "2026-11-18",
+      "time": "08:00 PM",
+      "location": "Online",
+      "status": "Past",
+      "isSample": true
+    },
+    {
+      "id": "6",
+      "title": "Teamwork and Leadership Workshop",
+      "description": "A fictional sample workshop covering teamwork, communication, and practical leadership skills.",
+      "category": "Workshop",
+      "date": "2026-11-25",
+      "time": "04:00 PM",
+      "location": "Online",
+      "status": "Past",
+      "isSample": true
+    }
+  ]
+}
