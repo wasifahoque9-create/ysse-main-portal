@@ -1,37 +1,38 @@
-# YSSE Main Portal – Week 9 Assignment
+# YSSE Main Portal – Course & Enrollment System
 
-A responsive YSSE Main Portal built with React, Vite, Tailwind CSS, React Router, and JSON Server. This project dynamically fetches Notices and Events from a mock REST API.
+A responsive web-based course management and enrollment platform developed for YSSE. Users can explore available courses, view course details, filter courses, and submit enrollment applications with email confirmation.
 
 ## Features
 
-### 1. Dynamic Notices
-- Fetches notices from JSON Server API.
-- Displays notice title, description, category, publication date, and status.
-- Shows the latest notices on the homepage.
-- Displays all notices on the Notices page.
-- Search notices by title and description.
-- Filter notices by category.
+### Course Listing
+- Displays available courses in a responsive grid.
+- Reusable CourseCard component.
+- Course title, description, category, duration, and difficulty level.
+- Enrollment status indicators.
+- Course details navigation.
 
-### 2. Dynamic Events
-- Fetches events from JSON Server API.
-- Displays event title, description, date, time, location, and category.
-- Shows upcoming events on the homepage.
-- Displays all events on the Events page.
-- Filters events by category.
-- Separates upcoming and past events.
-- Provides an empty state when no events are available.
+### Course Details
+- Dynamic course details pages.
+- Course overview and learning objectives.
+- Curriculum and prerequisites.
+- Enrollment information.
+- Enroll Now button.
+- Invalid course ID handling.
 
-### 3. API and State Management
-- Uses React `useState` and `useEffect`.
-- Fetches data asynchronously using the Fetch API.
-- Includes loading, error, and empty states.
-- Provides retry functionality when API requests fail.
+### Search and Filtering
+- Search courses by title and description.
+- Filter by category.
+- Filter by difficulty level.
+- Combine multiple filters.
+- Reset filters.
+- No-results message.
 
-### 4. User Interface
-- Responsive design for desktop, tablet, and mobile.
-- Reusable NoticeCard and EventCard components.
-- React Router navigation.
-- Tailwind CSS styling.
+### Enrollment System
+- Full name, email, phone number, institution, and education level fields.
+- Course selection and enrollment reason.
+- Form validation with error messages.
+- Success confirmation after submission.
+- Enrollment confirmation email through Gmail SMTP.
 
 ## Technologies Used
 
@@ -40,19 +41,41 @@ A responsive YSSE Main Portal built with React, Vite, Tailwind CSS, React Router
 - JavaScript
 - Tailwind CSS
 - React Router DOM
-- Lucide React
-- JSON Server
-- Fetch API
-
-## Project Setup
-
-### Prerequisites
-
-Make sure you have installed:
-
 - Node.js
-- npm
-- Visual Studio Code (recommended)
+- Express.js
+- Nodemailer
+- dotenv
+- CORS
+
+## Project Structure
+
+```text
+ysse-main-portal/
+├── public/
+├── src/
+│   ├── components/
+│   │   └── courses/
+│   │       ├── CourseCard.jsx
+│   │       ├── CourseFilters.jsx
+│   │       └── EnrollmentForm.jsx
+│   ├── data/
+│   │   └── courses.js
+│   ├── layouts/
+│   │   └── MainLayout.jsx
+│   ├── pages/
+│   │   ├── Home.jsx
+│   │   ├── Courses.jsx
+│   │   ├── CourseDetails.jsx
+│   │   └── Enrollment.jsx
+│   ├── App.jsx
+│   └── index.css
+├── server.js
+├── package.json
+├── package-lock.json
+└── README.md
+```
+
+## Installation and Setup
 
 ### 1. Clone the Repository
 
@@ -60,7 +83,7 @@ Make sure you have installed:
 git clone https://github.com/wasifahoque9-create/ysse-main-portal.git
 ```
 
-### 2. Navigate to the Project Folder
+### 2. Navigate to the Project
 
 ```bash
 cd ysse-main-portal
@@ -72,122 +95,89 @@ cd ysse-main-portal
 npm install
 ```
 
-### 4. Start the Mock API Server
+### 4. Configure Environment Variables
 
-Open a terminal and run:
+Create a `.env` file in the project root directory.
 
-```bash
-npx json-server db.json --port 3000
+Add the following variables:
+
+```env
+EMAIL_USER=your_gmail_address
+EMAIL_PASS=your_gmail_app_password
 ```
 
-The API will be available at:
+Use a Gmail App Password, not your regular Gmail password. Never share or commit your actual `.env` file.
 
-- Notices: http://localhost:3000/notices
-- Events: http://localhost:3000/events
+### 5. Start the Frontend
 
-Keep this terminal running.
-
-### 5. Start the React Development Server
-
-Open another terminal and run:
+Open a terminal and run:
 
 ```bash
 npm run dev
 ```
 
-Open the local URL shown in the terminal. With the current Vite base configuration, it should be:
-
-http://localhost:5173/ysse-main-portal/
-
-## API Endpoints
-
-| Endpoint | Description |
-|---|---|
-| `/notices` | Fetch all notices |
-| `/events` | Fetch all events |
-
-## Project Structure
+The frontend will normally be available at:
 
 ```text
-ysse-main-portal/
-│
-├── public/
-├── src/
-│   ├── components/
-│   │   ├── ErrorState.jsx
-│   │   ├── EventCard.jsx
-│   │   ├── LoadingState.jsx
-│   │   └── NoticeCard.jsx
-│   │
-│   ├── hooks/
-│   │   ├── useEvents.js
-│   │   └── useNotices.js
-│   │
-│   ├── layouts/
-│   │   └── MainLayout.jsx
-│   │
-│   ├── pages/
-│   │   ├── Home.jsx
-│   │   ├── Notices.jsx
-│   │   └── Events.jsx
-│   │
-│   ├── services/
-│   │   └── api.js
-│   │
-│   ├── App.jsx
-│   ├── App.css
-│   ├── ImpactJournal.css
-│   └── index.css
-│
-├── db.json
-├── index.html
-├── package.json
-├── vite.config.js
-└── README.md
+http://localhost:5173
 ```
 
-*Note: Other existing project files and components are also included.*
+### 6. Start the Email Backend
 
-## Testing Different UI States
+Open a second terminal in the project directory and run:
 
-The following states were tested:
+```bash
+npm run server
+```
 
-1. Loading State – Displayed while API data is loading.
-2. Error State – Displayed when the API server is unavailable.
-3. Empty State – Displayed when the API returns empty arrays.
-4. Search State – Displays matching notices based on search input.
-5. No Results State – Displayed when no matching notice is found.
-6. Category Filter – Filters notices by category.
-7. Upcoming Events Filter – Displays upcoming events.
-8. Past Events Filter – Displays past events.
-9. Event Category Filter – Filters events by category.
+The backend will run at:
 
-## Screenshots
+```text
+http://localhost:5000
+```
 
-Project screenshots are stored in the `screenshots/` folder.
+Health check endpoint:
 
-Screenshots include:
-- Homepage Notices and Events sections
-- All Notices and Events
-- Loading State
-- Error State
-- Empty State
-- Search Results
-- Category Filters
-- Upcoming and Past Events
+```text
+http://localhost:5000/api/health
+```
 
-## GitHub Repository
+## Email Confirmation System
 
-https://github.com/wasifahoque9-create/ysse-main-portal
+The project uses an Express.js backend and Nodemailer to send enrollment confirmation emails through Gmail SMTP.
 
-## Notes
+**API Endpoint:**
 
-- The project uses JSON Server as a mock REST API.
-- Both the React development server and JSON Server must be running to fetch dynamic data.
-- The `node_modules` folder is not included in the submission.
-- The `db.json` file contains sample API data for testing.
+```text
+POST /api/enroll
+```
 
----
+The backend receives enrollment information and sends a confirmation email to the applicant.
 
-**Assignment:** Week 9 – API Integration with React  
-**Project:** YSSE Main Portal
+The current implementation sends email confirmations but does not store enrollment records in a database.
+
+## Available Routes
+
+| Route | Description |
+|---|---|
+| `/` | Home page |
+| `/courses` | Course listing |
+| `/courses/:id` | Dynamic course details |
+| `/courses/:id/enroll` | Course enrollment |
+
+## Security Notes
+
+- Environment variables are stored in `.env`.
+- The `.env` file is excluded through `.gitignore`.
+- Never upload Gmail App Passwords or other private credentials to GitHub.
+- Use `.env.example` only with placeholder values when sharing configuration instructions.
+
+## Academic Project
+
+This project was developed as part of the Week 10 Course & Program System assignment, focusing on React fundamentals, reusable components, routing, state management, form validation, and responsive UI development.
+
+## Author
+
+**Wasifa Hoque**
+
+GitHub: [@wasifahoque9-create](https://github.com/wasifahoque9-create)
