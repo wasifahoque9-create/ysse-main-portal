@@ -475,8 +475,7 @@ function Courses() {
             </div>
 
             {filteredCourses.length > 0 ? (
-              <div className="grid grid-cols-1 gap-7 sm:grid-cols-2 xl:grid-cols-2">
-                {filteredCourses.map((course, index) => (
+<div className="grid grid-cols-2 gap-3 sm:grid-cols-2 sm:gap-7 xl:grid-cols-2">                {filteredCourses.map((course, index) => (
                   <div
                     key={course.id}
                     className="course-reveal"
