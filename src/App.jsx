@@ -10,6 +10,9 @@ import Events from "./pages/Events";
 import Programs from "./pages/Programs";
 import ProgramDetails from "./pages/ProgramDetails";
 import Contact from "./pages/Contact";
+import Courses from "./pages/Courses";
+import CourseDetails from "./pages/CourseDetails";
+import Enrollment from "./pages/Enrollment";
 
 import "./App.css";
 import "./ImpactJournal.css";
@@ -17,9 +20,11 @@ import "./index.css";
 
 function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename="/ysse-main-portal">
       <Routes>
         <Route element={<MainLayout />}>
+
+          {/* Existing Week 9 routes */}
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
           <Route path="/notices" element={<Notices />} />
@@ -28,8 +33,13 @@ function App() {
           <Route path="/programs/:id" element={<ProgramDetails />} />
           <Route path="/contact" element={<Contact />} />
 
-          {/* Unknown URLs will show Home */}
+          {/* Week 10 Course routes */}
+          <Route path="/courses" element={<Courses />} />
+          <Route path="/courses/:id" element={<CourseDetails />} />
+          <Route path="/courses/:id/enroll" element={<Enrollment />} />
+
           <Route path="*" element={<Home />} />
+
         </Route>
       </Routes>
     </BrowserRouter>

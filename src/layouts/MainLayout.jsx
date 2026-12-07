@@ -8,10 +8,7 @@ function MainLayout() {
   const location = useLocation();
   const navigate = useNavigate();
 
-  // Normalize the URL to handle trailing slashes
   const currentPath = location.pathname.replace(/\/+$/, "") || "/";
-
-  // Home should never show a Back button
   const isHomePage =
     currentPath === "/" || currentPath === "/ysse-main-portal";
 
@@ -29,7 +26,7 @@ function MainLayout() {
     <div className="app-shell">
       <Navbar />
 
-      <main>
+      <main className="pt-[76px]">
         {!isHomePage && (
           <div className="page-back-wrap">
             <button
@@ -43,7 +40,6 @@ function MainLayout() {
             </button>
           </div>
         )}
-
         <Outlet />
       </main>
 

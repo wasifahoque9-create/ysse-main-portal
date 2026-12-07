@@ -47,3 +47,22 @@ body {
 .fade-up {
   animation: fadeUp 0.6s ease-out both;
 }
+.home-hero-photo {
+  animation: homeHeroZoom 24s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes homeHeroZoom {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.12);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-hero-photo {
+    animation: none !important;
+  }
+}
