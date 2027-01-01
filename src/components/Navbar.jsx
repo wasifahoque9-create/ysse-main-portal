@@ -7,6 +7,7 @@ import {
   ArrowUpRight,
   Leaf,
   Sparkles,
+  ShieldCheck,
 } from "lucide-react";
 
 const navLinks = [
@@ -15,6 +16,11 @@ const navLinks = [
   { name: "Notices", path: "/notices" },
   { name: "Programs", path: "/programs" },
   { name: "Courses", path: "/courses" },
+  {
+    name: "Certificate Verification",
+    path: "/certificate-verification",
+    icon: ShieldCheck,
+  },
   { name: "Contact", path: "/contact" },
 ];
 
@@ -84,7 +90,10 @@ function Navbar() {
               >
                 {({ isActive }) => (
                   <>
-                    {link.name}
+                    <span className="inline-flex items-center gap-1.5">
+                      {link.icon && <link.icon size={15} />}
+                      {link.name}
+                    </span>
 
                     {isActive && (
                       <span className="absolute -bottom-1 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-emerald-500" />
@@ -110,7 +119,6 @@ function Navbar() {
                 className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
               />
 
-              {/* Button shine effect */}
               <span className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/20 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
             </Link>
 
@@ -135,7 +143,7 @@ function Navbar() {
         <div
           className={`overflow-hidden border-t border-emerald-900/5 bg-white/90 backdrop-blur-2xl transition-all duration-500 ease-in-out xl:hidden ${
             menuOpen
-              ? "max-h-[560px] translate-y-0 opacity-100"
+              ? "max-h-[650px] translate-y-0 opacity-100"
               : "max-h-0 -translate-y-2 border-transparent opacity-0"
           }`}
         >
@@ -152,7 +160,10 @@ function Navbar() {
               >
                 {({ isActive }) => (
                   <span className="flex items-center justify-between">
-                    {link.name}
+                    <span className="inline-flex items-center gap-2">
+                      {link.icon && <link.icon size={16} />}
+                      {link.name}
+                    </span>
 
                     {isActive && (
                       <span className="h-2 w-2 rounded-full bg-emerald-500" />

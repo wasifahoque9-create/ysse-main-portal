@@ -4,7 +4,6 @@ import { Link, useParams } from "react-router-dom";
 import {
   CheckCircle2,
   ArrowRight,
-  ArrowUpRight,
   Clock3,
   GraduationCap,
   Sparkles,
