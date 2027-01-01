@@ -1,6 +1,7 @@
 
 import { Outlet, useLocation, useNavigate } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
+
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 
@@ -40,6 +41,7 @@ function MainLayout() {
             </button>
           </div>
         )}
+
         <Outlet />
       </main>
 

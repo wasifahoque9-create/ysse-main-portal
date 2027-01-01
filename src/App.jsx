@@ -13,6 +13,7 @@ import Contact from "./pages/Contact";
 import Courses from "./pages/Courses";
 import CourseDetails from "./pages/CourseDetails";
 import Enrollment from "./pages/Enrollment";
+import CertificateVerification from "./pages/CertificateVerification";
 
 import "./App.css";
 import "./ImpactJournal.css";
@@ -38,6 +39,13 @@ function App() {
           <Route path="/courses/:id" element={<CourseDetails />} />
           <Route path="/courses/:id/enroll" element={<Enrollment />} />
 
+          {/* Task 13 - Certificate Verification */}
+          <Route
+            path="/certificate-verification"
+            element={<CertificateVerification />}
+          />
+
+          {/* Not Found */}
           <Route path="*" element={<Home />} />
 
         </Route>
